@@ -10,9 +10,10 @@
 - Create BrowserRouter > Routes > Route= /Body > RouteChildren
 - Create an Outlet in your Body Component
 - Create a footer
-
-
-
+- Create a Login page
+- Install axios
+- CORS - install cors in backend => add middleware to cors with configurations: origin, credentials: true
+- Whenever you're making API call so pass axios => { withCredentials: true }
 
 
 Body
