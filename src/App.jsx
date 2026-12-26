@@ -1,6 +1,6 @@
 import React, { useState } from 'react';
 import './index.css';
-import Body from './Body.jsx';
+import Body from './components/Body.jsx';
 import Login from './components/Login.jsx';
 import Profile from './components/Profile.jsx';
 import { BrowserRouter, Routes, Route } from 'react-router-dom';
