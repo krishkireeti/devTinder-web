@@ -1,10 +1,28 @@
 import React from 'react'
-import { useSelector } from 'react-redux';
+import { useSelector, useDispatch } from 'react-redux';
+import axios from 'axios';
 import { Link } from 'react-router-dom';
+import { BASE_URL } from '../utils/constants.js';
+import { useNavigate } from 'react-router-dom';
+import { removeUser } from '../utils/userSlice.js';
 
 const NavBar = () => {
     const user = useSelector((store) => store.user);
-    console.log(user);
+    const dispatch = useDispatch();
+    const navigate = useNavigate();
+
+    const handleLogout = async () => {
+        try {
+            await axios.post(BASE_URL + "/logout", {}, { withCredentials: true });
+            dispatch(removeUser())
+            return navigate("/login");
+        }
+        catch (err) {
+            // Error logic maybe redirect to error page
+            console.log(err);
+        }
+    }
+
     return (
         <div className="navbar bg-base-300 shadow-sm">
             <div className="flex-1">
@@ -32,7 +50,7 @@ const NavBar = () => {
                                 </Link>
                             </li>
                             <li><a>Settings</a></li>
-                            <li><a>Logout</a></li>
+                            <li><a onClick={handleLogout}>Logout</a></li>
                         </ul>
                     </div>
                 </div>
