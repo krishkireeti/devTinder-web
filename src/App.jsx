@@ -12,7 +12,7 @@ function App() {
   return (
     <>
       <Provider store={appStore}>
-        <BrowserRouter baseName="/">
+        <BrowserRouter basename="/">
           <Routes>
             <Route path="/" element={<Body />}>
               <Route path="/" element={<Feed />} />
