@@ -6,7 +6,7 @@ const UserCard = ({ user }) => {
         <div className="card bg-base-300 mx-auto w-96 shadow-xl">
             <figure className="px-5 pt-5">
                 <img
-                    src={photoUrl}
+                    src={photoUrl || null}
                     alt="photo"
                     className="h-64 w-full rounded-xl object-cover" />
             </figure>

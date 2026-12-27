@@ -97,21 +97,23 @@ const EditProfile = ({ user }) => {
                                     <div className="label">
                                         <span className="label-text">Gender:</span>
                                     </div>
-                                    <input
-                                        type="text"
+                                    <select
                                         value={gender}
-                                        className="input input-bordered w-full max-w-xs"
+                                        className="select select-bordered w-full max-w-xs"
                                         onChange={(e) => setGender(e.target.value)}
-                                    />
+                                    >
+                                        <option value="" disabled>Select gender</option>
+                                        <option value="male">Male</option>
+                                        <option value="female">Female</option>
+                                    </select>
                                 </label>
                                 <label className="form-control w-full max-w-xs my-2">
                                     <div className="label">
                                         <span className="label-text">About:</span>
                                     </div>
-                                    <input
-                                        type="text"
+                                    <textarea
                                         value={about}
-                                        className="input input-bordered w-full max-w-xs"
+                                        className="textarea textarea-bordered w-full max-w-xs"
                                         onChange={(e) => setAbout(e.target.value)}
                                     />
                                 </label>

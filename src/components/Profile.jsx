@@ -6,7 +6,7 @@ const Profile = () => {
     const user = useSelector((state) => state.user)
     return (
         <div>
-            <EditProfile user={user} />
+            {user && <EditProfile user={user} />}
         </div>
     )
 }
